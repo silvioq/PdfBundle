@@ -35,7 +35,7 @@ class ImageLocator implements ImageLocatorInterface
      *
      * @throws \InvalidArgumentException If bundle does not exist
      */
-    public function getImagePath($logicalImageName)
+    public function getImagePath(string $logicalImageName)
     {
         $pos = strpos($logicalImageName, ':');
 
@@ -58,7 +58,7 @@ class ImageLocator implements ImageLocatorInterface
     {
         if (null === $this->rootDir) {
             $r = new \ReflectionObject($this->kernel);
-            $this->rootDir = \dirname($r->getFileName());
+            $this->rootDir = \dirname((string)$r->getFileName());
         }
 
         return $this->rootDir;

@@ -17,6 +17,7 @@ use Ps\PdfBundle\Templating\ImageLocatorInterface;
  */
 class PdfExtension extends \Twig_Extension
 {
+    /** @var ImageLocatorInterface */
     private $imageLocator;
 
     public function __construct(ImageLocatorInterface $imageLocator)
@@ -24,6 +25,9 @@ class PdfExtension extends \Twig_Extension
         $this->imageLocator = $imageLocator;
     }
 
+    /**
+     * @return \Twig_SimpleFunction[]
+     */
     public function getFunctions()
     {
         return [
@@ -31,11 +35,16 @@ class PdfExtension extends \Twig_Extension
         ];
     }
 
-    public function getName()
+    public function getName() : string
     {
         return 'ps_pdf';
     }
 
+    /**
+     * @return string
+     *
+     * @param string $logicalImageName
+     */
     public function getImagePath($logicalImageName)
     {
         return $this->imageLocator->getImagePath($logicalImageName);

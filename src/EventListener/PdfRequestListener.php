@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
  */
 class PdfRequestListener
 {
-    public function onKernelRequest(ResponseEvent $event)
+    public function onKernelRequest(ResponseEvent $event) : void
     {
         $request = $event->getRequest();
         $request->setFormat('pdf', 'application/pdf');

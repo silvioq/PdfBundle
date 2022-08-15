@@ -19,11 +19,21 @@ use Doctrine\Common\Annotations\Annotation;
  */
 class Pdf
 {
+    /** @var ?string */
     public $stylesheet;
+
+    /** @var ?string */
     public $documentParserType = 'xml';
+
+    /** @var array<string,string> */
     public $headers = [];
+
+    /** @var boolean */
     public $enableCache = false;
 
+    /**
+     * @param array<string, mixed> $values
+     */
     public function __construct(array $values)
     {
         $currentValues = get_object_vars($this);

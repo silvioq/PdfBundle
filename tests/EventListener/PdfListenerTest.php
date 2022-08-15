@@ -297,7 +297,8 @@ class PdfListenerTest extends TestCase
 
         $this->pdfFacade->expects($this->once())
                         ->method('render')
-                        ->with($this->anything(), $stylesheetContent);
+                        ->with($this->anything(), $stylesheetContent)
+                        ->will($this->returnValue(''));
 
         $event = $this->getResponseEvent($this->request, new Response());
         $this->listener->onKernelResponse($event);
@@ -334,7 +335,7 @@ class PdfListenerTest extends TestCase
             ->disableOriginalConstructor()
             ->getMock()
             ;
-    	return new ControllerEvent($kernel, function() {}, $request, \Symfony\Component\HttpKernel\HttpKernelInterface::MAIN_REQUEST);
+    	return new ControllerEvent($kernel, function() {return '';}, $request, \Symfony\Component\HttpKernel\HttpKernelInterface::MAIN_REQUEST);
     }
 }
 

@@ -15,7 +15,11 @@ namespace Ps\PdfBundle\Reflection;
  */
 class Factory
 {
-    public function createMethod($objectOrClass, $methodName)
+    /**
+     * @param object|string $objectOrClass
+     * @param string $methodName
+     */
+    public function createMethod($objectOrClass, $methodName) : \ReflectionMethod
     {
         $class = is_object($objectOrClass) ? get_class($objectOrClass) : (string) $objectOrClass;
 
@@ -24,6 +28,11 @@ class Factory
         return new \ReflectionMethod($class, $methodName);
     }
 
+    /**
+     * @param string $class
+     *
+     * @return string
+     */
     private function getUserClass($class)
     {
         if (class_exists('CG\Core\ClassUtils', true)) {

@@ -22,7 +22,10 @@ use Symfony\Component\HttpKernel\DependencyInjection\Extension;
  */
 class PsPdfExtension extends Extension
 {
-    public function load(array $config, ContainerBuilder $container)
+    /**
+     * @param array<mixed> $config
+     */
+    public function load(array $config, ContainerBuilder $container) : void
     {
         $config = $this->getConfig($config);
 
@@ -31,6 +34,11 @@ class PsPdfExtension extends Extension
         $this->setConfigIntoContainer($container, $config);
     }
 
+    /**
+     * @param array<mixed> $config
+     *
+     * @return array<mixed>
+     */
     private function getConfig(array $config)
     {
         $configurationProcessor = new Processor();
@@ -39,7 +47,7 @@ class PsPdfExtension extends Extension
         return $configurationProcessor->processConfiguration($configuration, $config);
     }
 
-    private function loadDefaults(ContainerBuilder $container)
+    private function loadDefaults(ContainerBuilder $container) : void
     {
         $loader = new XmlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
 
@@ -53,7 +61,10 @@ class PsPdfExtension extends Extension
         $facadeBuilderDefinition->setFactory(['PHPPdf\\Core\\FacadeBuilder', 'create']);
     }
 
-    private function setConfigIntoContainer(ContainerBuilder $container, array $config)
+    /**
+     * @param array<mixed> $config
+     */
+    private function setConfigIntoContainer(ContainerBuilder $container, array $config) : void
     {
         $this->setGenericConfig($container, $config, 'ps_pdf.%s', ['nodes_file', 'fonts_file', 'complex_attributes_file', 'colors_file', 'use_cache_in_stylesheet', 'markdown_stylesheet_filepath', 'markdown_document_template_filepath', 'document_parser_type']);
 
@@ -62,7 +73,12 @@ class PsPdfExtension extends Extension
         }
     }
 
-    private function setGenericConfig(ContainerBuilder $container, array $config, $format, array $options)
+    /**
+     * @param array<mixed> $config
+     * @param string $format
+     * @param array<mixed> $options
+     */
+    private function setGenericConfig(ContainerBuilder $container, array $config, $format, array $options) : void
     {
         foreach ($options as $name) {
             if (null !== $config[$name]) {

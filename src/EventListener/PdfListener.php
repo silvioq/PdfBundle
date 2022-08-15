@@ -27,10 +27,19 @@ use Twig\Environment as Engine;
  */
 class PdfListener
 {
+    /** @var FacadeBuilder */
     private $pdfFacadeBuilder;
+
+    /** @var Reader */
     private $annotationReader;
+
+    /** @var Factory */
     private $reflectionFactory;
+
+    /** @var Engine */
     private $templatingEngine;
+
+    /** @var Cache */
     private $cache;
 
     public function __construct(FacadeBuilder $pdfFacadeBuilder, Reader $annotationReader, Factory $reflectionFactory, Engine $templatingEngine, Cache $cache)
@@ -42,12 +51,12 @@ class PdfListener
         $this->cache = $cache;
     }
 
-    public function onKernelController(ControllerEvent $event)
+    public function onKernelController(ControllerEvent $event) : void
     {
         $request = $event->getRequest();
         $format = $request->get('_format');
 
-        if ('pdf' != $format || !is_array($controller = $event->getController()) || !$controller) {
+        if ('pdf' != $format || !is_array($controller = $event->getController())) {
             return;
         }
 
@@ -60,7 +69,7 @@ class PdfListener
         }
     }
 
-    public function onKernelResponse(ResponseEvent $event)
+    public function onKernelResponse(ResponseEvent $event) : void
     {
         $request = $event->getRequest();
 
@@ -90,10 +99,16 @@ class PdfListener
         $response->setContent($content);
     }
 
-    private function getPdfContent(PdfAnnotation $pdfAnnotation, Response $response, Request $request, $stylesheetContent)
+    /**
+     * @param string $stylesheetContent
+     */
+    private function getPdfContent(PdfAnnotation $pdfAnnotation, Response $response, Request $request, $stylesheetContent) : string
     {
         try {
             $responseContent = $response->getContent();
+	    if (false === $responseContent) {
+	       throw new \LogicException('No content');
+	    }
 
             $pdfContent = null;
 	    $cacheKey = '';
@@ -101,7 +116,7 @@ class PdfListener
             if ($pdfAnnotation->enableCache) {
                 $cacheKey = md5($responseContent.$stylesheetContent);
 
-                if ($this->cache->test($cacheKey)) {
+                if ($this->cache->test($cacheKey)) { /** @phpstan-ignore-line */
                     $pdfContent = $this->cache->load($cacheKey);
                 }
             }

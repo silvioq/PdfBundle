@@ -16,5 +16,5 @@ interface ImageLocatorInterface
      *
      * @throws \InvalidArgumentException If bundle does not exist
      */
-    public function getImagePath($logicalImageName);
+    public function getImagePath(string $logicalImageName);
 }

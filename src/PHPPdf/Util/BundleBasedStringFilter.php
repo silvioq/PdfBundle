@@ -21,6 +21,7 @@ use Symfony\Component\HttpKernel\KernelInterface;
  */
 class BundleBasedStringFilter implements StringFilter
 {
+    /** @var KernelInterface|null */
     private $kernel;
 
     public function __construct(KernelInterface $kernel = null)
@@ -28,6 +29,10 @@ class BundleBasedStringFilter implements StringFilter
         $this->kernel = $kernel;
     }
 
+    /**
+     * @param string $value
+     * @return string
+     */
     public function filter($value)
     {
         if (!$this->kernel) {
