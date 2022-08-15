@@ -79,7 +79,7 @@ class PsPdfExtension extends Extension
         }
     }
 
-    public function getNamespace()
+    public function getNamespace() : string
     {
         return 'http://ohey.pl/phppdf/schema/dic/'.$this->getAlias();
     }
@@ -89,7 +89,7 @@ class PsPdfExtension extends Extension
         return false;
     }
 
-    public function getAlias()
+    public function getAlias() : string
     {
         return 'ps_pdf';
     }

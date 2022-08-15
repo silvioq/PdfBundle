@@ -16,24 +16,22 @@
         "sort-packages": true
     },
     "require": {
-        "php": "^7.1",
+        "php": "^7.4",
         "doctrine/annotations": "^1.0",
         "psliwa/php-pdf": "^1.1.5",
         "sensio/framework-extra-bundle": "^2|^3|^4|^5",
-        "symfony/config": "^3.4|^4.0",
-        "symfony/dependency-injection": "^3.4|^4.0",
-        "symfony/event-dispatcher": "^3.4|^4.0",
-        "symfony/framework-bundle": "^3.4|^4.0",
-        "symfony/http-foundation": "^3.4|^4.0",
-        "symfony/http-kernel": "^3.4|^4.0",
-        "symfony/templating": "^3.4|^4.0",
-        "twig/twig": "^1.0|^2.0"
+        "symfony/config": "^5.0",
+        "symfony/dependency-injection": "^5.0",
+        "symfony/event-dispatcher": "^5.0",
+        "symfony/framework-bundle": "^5.0",
+        "symfony/http-foundation": "^5.0",
+        "symfony/http-kernel": "^5.0",
+        "symfony/templating": "^5.0",
+        "twig/twig": "^2.0"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^2.15",
-        "php-coveralls/php-coveralls": "^2.1",
-        "phpunit/phpunit": "^7.5.11|^8.0",
-        "symfony/phpunit-bridge": "^4.2"
+        "phpunit/phpunit": "^8.5",
+        "symfony/phpunit-bridge": "^5.2"
     },
     "autoload": {
         "psr-4": { "Ps\\PdfBundle\\": "src" }

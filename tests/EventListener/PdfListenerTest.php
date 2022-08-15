@@ -15,7 +15,7 @@ use Symfony\Component\Config\FileLocator;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
-use Symfony\Component\HttpKernel\Event\FilterResponseEvent;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Twig\Environment as Engine;
 
 class PdfListenerTest extends TestCase
@@ -151,7 +151,7 @@ class PdfListenerTest extends TestCase
 
         $responseStub = new Response();
         $responseStub->setStatusCode(300);
-        $event = new FilterResponseEventStub($this->request, $responseStub);
+        $event = $this->getResponseEvent($this->request, $responseStub);
 
         $this->pdfFacadeBuilder->expects($this->never())
                                ->method('build');
@@ -216,7 +216,7 @@ class PdfListenerTest extends TestCase
                             ->will($this->returnValue($contentStub));
         }
 
-        $event = new FilterResponseEventStub($this->request, $responseStub);
+        $event = $this->getResponseEvent($this->request, $responseStub);
 
         $this->listener->onKernelResponse($event);
 
@@ -265,7 +265,7 @@ class PdfListenerTest extends TestCase
                         ->will($this->throwException($exception));
 
         $responseStub = new Response();
-        $event = new FilterResponseEventStub($this->request, $responseStub);
+        $event = $this->getResponseEvent($this->request, $responseStub);
 
         try {
             $this->listener->onKernelResponse($event);
@@ -308,7 +308,7 @@ class PdfListenerTest extends TestCase
                         ->method('render')
                         ->with($this->anything(), $stylesheetContent);
 
-        $event = new FilterResponseEventStub($this->request, new Response());
+        $event = $this->getResponseEvent($this->request, new Response());
         $this->listener->onKernelResponse($event);
     }
 
@@ -331,31 +331,15 @@ class PdfListenerTest extends TestCase
 
         $this->listener->onKernelController($this->controllerEvent);
     }
-}
 
-class FilterResponseEventStub extends FilterResponseEvent
-{
-    private $request;
-    private $response;
-
-    public function __construct($request, $response)
+    public function getResponseEvent($request, $response)
     {
-        $this->request = $request;
-        $this->response = $response;
-    }
-
-    public function getResponse()
-    {
-        return $this->response;
-    }
-
-    public function setResponse(Response $response)
-    {
-        $this->response = $response;
-    }
-
-    public function getRequest()
-    {
-        return $this->request;
+        $kernel = $this->getMockBuilder(\Symfony\Component\HttpKernel\HttpKernelInterface::class)
+            ->disableOriginalConstructor()
+            ->getMock()
+            ;
+    	return new ResponseEvent($kernel, $request, \Symfony\Component\HttpKernel\HttpKernelInterface::MAIN_REQUEST, $response);
     }
 }
+
+# vim: et ts=4 sts=4
