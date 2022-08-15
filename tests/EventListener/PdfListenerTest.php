@@ -14,7 +14,7 @@ use Ps\PdfBundle\Reflection\Factory;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Event\FilterControllerEvent;
+use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Twig\Environment as Engine;
 
@@ -68,14 +68,7 @@ class PdfListenerTest extends TestCase
 
         $this->request->attributes = $this->requestAttributes;
 
-        $this->controllerEvent = $this->getMockBuilder(FilterControllerEvent::class)
-                            ->setMethods(['setController', 'getController', 'getRequest'])
-                            ->disableOriginalConstructor()
-                            ->getMock();
-
-        $this->controllerEvent->expects($this->any())
-                    ->method('getRequest')
-                    ->will($this->returnValue($this->request));
+        $this->controllerEvent = $this->getControllerEvent($this->request);
     }
 
     /**
@@ -93,9 +86,7 @@ class PdfListenerTest extends TestCase
                       ->with('_format')
                       ->will($this->returnValue($format));
 
-        $this->controllerEvent->expects($this->any())
-                    ->method('getController')
-                    ->will($this->returnValue($controllerStub));
+        $this->controllerEvent->setController($controllerStub);
 
         if ('pdf' == $format) {
             $this->reflactionFactory->expects($this->once())
@@ -322,10 +313,6 @@ class PdfListenerTest extends TestCase
                       ->with('_format')
                       ->will($this->returnValue('pdf'));
 
-        $this->controllerEvent->expects($this->once())
-                    ->method('getController')
-                    ->will($this->returnValue([]));
-
         $this->reflactionFactory->expects($this->never())
                                 ->method('createMethod');
 
@@ -339,6 +326,15 @@ class PdfListenerTest extends TestCase
             ->getMock()
             ;
     	return new ResponseEvent($kernel, $request, \Symfony\Component\HttpKernel\HttpKernelInterface::MAIN_REQUEST, $response);
+    }
+
+    public function getControllerEvent($request)
+    {
+        $kernel = $this->getMockBuilder(\Symfony\Component\HttpKernel\HttpKernelInterface::class)
+            ->disableOriginalConstructor()
+            ->getMock()
+            ;
+    	return new ControllerEvent($kernel, function() {}, $request, \Symfony\Component\HttpKernel\HttpKernelInterface::MAIN_REQUEST);
     }
 }
 

@@ -21,11 +21,9 @@ class Configuration implements ConfigurationInterface
     public function getConfigTreeBuilder() : TreeBuilder
     {
         $treeBuilder = new TreeBuilder('ps_pdf');
-        $rootNode = \method_exists(TreeBuilder::class, 'getRootNode')
-            ? $treeBuilder->getRootNode()
-            : $treeBuilder->root('ps_pdf');
+        $rootNode = $treeBuilder->getRootNode();
 
-        $rootNode->children()
+        $rootNode->children() /** @phpstan-ignore-line */
                     ->arrayNode('cache')
                       ->children()
                         ->variableNode('options')

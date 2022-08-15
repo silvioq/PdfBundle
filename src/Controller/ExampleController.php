@@ -9,7 +9,7 @@
 namespace Ps\PdfBundle\Controller;
 
 use Ps\PdfBundle\Annotation\Pdf;
-use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -18,14 +18,14 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  *
  * @author Piotr Śliwa <peter.pl7@gmail.com>
  */
-class ExampleController extends Controller
+class ExampleController extends AbstractController
 {
     public function indexAction()
     {
         return $this->render('PsPdfBundle:Example:index.html.twig');
     }
 
-    public function usingFacadeDirectlyAction()
+    public function usingFacadeDirectlyAction() : Response
     {
         $facade = $this->get('ps_pdf.facade');
         $response = new Response();
@@ -47,7 +47,7 @@ class ExampleController extends Controller
      *  enableCache=true
      * )
      */
-    public function usingAutomaticFormatGuessingAction($name)
+    public function usingAutomaticFormatGuessingAction($name) : Response
     {
         $format = $this->get('request')->get('_format');
 

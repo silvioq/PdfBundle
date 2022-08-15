@@ -49,16 +49,8 @@ class PsPdfExtension extends Extension
         $facadeDefinition = $container->getDefinition('ps_pdf.facade');
         $facadeBuilderDefinition = $container->getDefinition('ps_pdf.facade_builder');
 
-        if (method_exists('Symfony\\Component\\DependencyInjection\\Definition', 'setFactory')) {
-            $facadeDefinition->setFactory([new Reference('ps_pdf.facade_builder'), 'build']);
-            $facadeBuilderDefinition->setFactory(['PHPPdf\\Core\\FacadeBuilder', 'create']);
-        } else {
-            $facadeDefinition->setFactoryService('ps_pdf.facade_builder');
-            $facadeDefinition->setFactoryMethod('build');
-
-            $facadeBuilderDefinition->setFactoryClass('PHPPdf\\Core\\FacadeBuilder');
-            $facadeBuilderDefinition->setFactoryMethod('create');
-        }
+        $facadeDefinition->setFactory([new Reference('ps_pdf.facade_builder'), 'build']);
+        $facadeBuilderDefinition->setFactory(['PHPPdf\\Core\\FacadeBuilder', 'create']);
     }
 
     private function setConfigIntoContainer(ContainerBuilder $container, array $config)
