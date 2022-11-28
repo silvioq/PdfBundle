@@ -18,7 +18,7 @@
     "require": {
         "php": "^7.4|^8",
         "doctrine/annotations": "^1.0",
-        "psliwa/php-pdf": "^1.1.5",
+        "psliwa/php-pdf": "^1.1.5|^2",
         "symfony/config": "^5.0",
         "symfony/dependency-injection": "^5.0",
         "symfony/event-dispatcher": "^5.0",
