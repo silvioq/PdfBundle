@@ -92,6 +92,9 @@ class PsPdfExtension extends Extension
         return 'http://ohey.pl/phppdf/schema/dic/'.$this->getAlias();
     }
 
+    /**
+     * @return string|bool
+     */
     public function getXsdValidationBasePath()
     {
         return false;
