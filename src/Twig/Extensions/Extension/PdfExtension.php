@@ -15,10 +15,9 @@ use Ps\PdfBundle\Templating\ImageLocatorInterface;
  *
  * @author Piotr Śliwa <peter.pl7@gmail.com>
  */
-class PdfExtension extends \Twig_Extension
+class PdfExtension extends \Twig\Extension\AbstractExtension
 {
-    /** @var ImageLocatorInterface */
-    private $imageLocator;
+    private readonly ImageLocatorInterface $imageLocator;
 
     public function __construct(ImageLocatorInterface $imageLocator)
     {
@@ -26,12 +25,12 @@ class PdfExtension extends \Twig_Extension
     }
 
     /**
-     * @return \Twig_SimpleFunction[]
+     * @return \Twig\TwigFunction[]
      */
     public function getFunctions()
     {
         return [
-            new \Twig_SimpleFunction('pdf_image', [$this, 'getImagePath']),
+            new \Twig\TwigFunction('pdf_image', [$this, 'getImagePath']),
         ];
     }
 

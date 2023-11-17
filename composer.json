@@ -11,27 +11,31 @@
             "email":    "me@psliwa.org"
         }     
     ],
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/silvioq/PHPPdf"
+        }
+    ],
     "config": {
         "preferred-install": "dist",
         "sort-packages": true
     },
     "require": {
-        "php": "^7.4|^8",
+        "php": "^8.1",
         "doctrine/annotations": "^1.0",
         "psliwa/php-pdf": "^1.1.5|^2",
-        "symfony/config": "^5.0",
-        "symfony/dependency-injection": "^5.0",
-        "symfony/event-dispatcher": "^5.0",
-        "symfony/framework-bundle": "^5.0",
-        "symfony/http-foundation": "^5.0",
-        "symfony/http-kernel": "^5.0",
-        "symfony/templating": "^5.0",
-        "twig/twig": "^2.0"
+        "symfony/config": "^6.0",
+        "symfony/dependency-injection": "^6.0",
+        "symfony/event-dispatcher": "^6.0",
+        "symfony/http-foundation": "^6.0",
+        "symfony/http-kernel": "^6.0",
+        "twig/twig": "^3"
     },
     "require-dev": {
         "phpstan/phpstan": "^1.8",
-        "phpunit/phpunit": "^8.5",
-        "symfony/phpunit-bridge": "^5.2"
+        "phpunit/phpunit": "^9.5",
+        "symfony/phpunit-bridge": "^6"
     },
     "autoload": {
         "psr-4": { "Ps\\PdfBundle\\": "src" }
