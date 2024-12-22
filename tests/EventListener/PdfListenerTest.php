@@ -2,13 +2,12 @@
 
 namespace Ps\PdfBundle\Tests\EventListener;
 
-use Doctrine\Common\Annotations\Reader;
 use PHPPdf\Cache\Cache;
 use PHPPdf\Core\Facade;
 use PHPPdf\Core\FacadeBuilder;
 use PHPPdf\Parser\Exception\ParseException;
 use PHPUnit\Framework\TestCase;
-use Ps\PdfBundle\Annotation\Pdf;
+use Ps\PdfBundle\Attribute\Pdf;
 use Ps\PdfBundle\EventListener\PdfListener;
 use Ps\PdfBundle\Reflection\Factory;
 use Symfony\Component\Config\FileLocator;
@@ -22,7 +21,6 @@ class PdfListenerTest extends TestCase
 {
     private $pdfFacadeBuilder;
     private $pdfFacade;
-    private $annotationReader;
     private $listener;
     private $controllerEvent;
     private $request;
@@ -51,13 +49,10 @@ class PdfListenerTest extends TestCase
         $this->reflactionFactory = $this->getMockBuilder(Factory::class)
                                         ->setMethods(['createMethod'])
                                         ->getMock();
-        $this->annotationReader = $this->getMockBuilder(Reader::class)
-                                       ->setMethods(['getMethodAnnotations', 'getMethodAnnotation', 'getClassAnnotations', 'getClassAnnotation', 'getPropertyAnnotations', 'getPropertyAnnotation'])
-                                       ->getMock();
 
         $this->cache = $this->getMockBuilder(Cache::class)->getMock();
 
-        $this->listener = new PdfListener($this->pdfFacadeBuilder, $this->annotationReader, $this->reflactionFactory, $this->templatingEngine, $this->cache);
+        $this->listener = new PdfListener($this->pdfFacadeBuilder, $this->reflactionFactory, $this->templatingEngine, $this->cache);
 
         $this->request = $this->getMockBuilder(Request::class)
                               ->setMethods(['get'])
@@ -73,12 +68,12 @@ class PdfListenerTest extends TestCase
 
     /**
      * @test
-     * @dataProvider annotationProvider
+     * @dataProvider attributeProvider
      */
-    public function setAnnotationObjectToRequestIfRequestFormatIsPdfAndAnnotationExists($annotation, $format, $shouldControllerBeenSet)
+    public function setAttributeObjectToRequestIfRequestFormatIsPdfAndAttributeExists($attribute, $format, $shouldControllerBeenSet)
     {
-        $objectStub = new FileLocator();
-        $controllerStub = [$objectStub, 'locate'];
+        $objectStub = new MockController();
+        $controllerStub = [$objectStub, $attribute ? 'withPdf' : 'withoutPdf'];
         $methodStub = new \ReflectionMethod($controllerStub[0], $controllerStub[1]);
 
         $this->request->expects($this->once())
@@ -93,23 +88,15 @@ class PdfListenerTest extends TestCase
                                     ->method('createMethod')
                                     ->with($controllerStub[0], $controllerStub[1])
                                     ->will($this->returnValue($methodStub));
-
-            $this->annotationReader->expects($this->once())
-                                   ->method('getMethodAnnotation')
-                                   ->with($methodStub, 'Ps\PdfBundle\Annotation\Pdf')
-                                   ->will($this->returnValue($annotation));
         } else {
             $this->reflactionFactory->expects($this->never())
                                     ->method('createMethod');
-
-            $this->annotationReader->expects($this->never())
-                                   ->method('getMethodAnnotation');
         }
 
         if ($shouldControllerBeenSet) {
             $this->requestAttributes->expects($this->once())
                                     ->method('set')
-                                    ->with('_pdf', $annotation);
+                                    ->with('_pdf', $attribute);
         } else {
             $this->requestAttributes->expects($this->never())
                                     ->method('set');
@@ -118,14 +105,14 @@ class PdfListenerTest extends TestCase
         $this->listener->onKernelController($this->controllerEvent);
     }
 
-    public function annotationProvider()
+    public function attributeProvider()
     {
-        $annotation = new Pdf([]);
+        $attribute = new Pdf([]);
 
         return [
-            [$annotation, 'pdf', true],
+            [$attribute, 'pdf', true],
             [null, 'pdf', false],
-            [$annotation, 'html', false],
+            [$attribute, 'html', false],
         ];
     }
 
@@ -134,11 +121,11 @@ class PdfListenerTest extends TestCase
      */
     public function donotInvokePdfRenderingOnViewEventWhenResponseStatusIsError()
     {
-        $annotation = new Pdf([]);
+        $attribute = new Pdf([]);
         $this->requestAttributes->expects($this->once())
                                 ->method('get')
                                 ->with('_pdf')
-                                ->will($this->returnValue($annotation));
+                                ->will($this->returnValue($attribute));
 
         $responseStub = new Response();
         $responseStub->setStatusCode(300);
@@ -156,11 +143,11 @@ class PdfListenerTest extends TestCase
      */
     public function invokePdfRenderingOnViewEvent($enableCache, $freshCache)
     {
-        $annotation = new Pdf(['enableCache' => $enableCache]);
+        $attribute = new Pdf(['enableCache' => $enableCache]);
         $this->requestAttributes->expects($this->once())
                                 ->method('get')
                                 ->with('_pdf')
-                                ->will($this->returnValue($annotation));
+                                ->will($this->returnValue($attribute));
 
         $contentStub = 'stub';
         $responseContent = 'controller result stub';
@@ -182,7 +169,7 @@ class PdfListenerTest extends TestCase
                 $this->cache->expects($this->never())
                             ->method('load');
 
-                $this->expectPdfFacadeBuilding($annotation);
+                $this->expectPdfFacadeBuilding($attribute);
 
                 $this->pdfFacade->expects($this->once())
                                 ->method('render')
@@ -199,7 +186,7 @@ class PdfListenerTest extends TestCase
                             ->method($method);
             }
 
-            $this->expectPdfFacadeBuilding($annotation);
+            $this->expectPdfFacadeBuilding($attribute);
 
             $this->pdfFacade->expects($this->once())
                             ->method('render')
@@ -225,11 +212,11 @@ class PdfListenerTest extends TestCase
         ];
     }
 
-    private function expectPdfFacadeBuilding(Pdf $annotation)
+    private function expectPdfFacadeBuilding(Pdf $attribute)
     {
         $this->pdfFacadeBuilder->expects($this->once())
                                ->method('setDocumentParserType')
-                               ->with($annotation->documentParserType)
+                               ->with($attribute->documentParserType)
                                ->will($this->returnValue($this->pdfFacadeBuilder));
         $this->pdfFacadeBuilder->expects($this->once())
                                ->method('build')
@@ -241,13 +228,13 @@ class PdfListenerTest extends TestCase
      */
     public function setResponseContentTypeAndRequestFormatOnException()
     {
-        $annotation = new Pdf(['enableCache' => false]);
+        $attribute = new Pdf(['enableCache' => false]);
         $this->requestAttributes->expects($this->once())
                                 ->method('get')
                                 ->with('_pdf')
-                                ->will($this->returnValue($annotation));
+                                ->will($this->returnValue($attribute));
 
-        $this->expectPdfFacadeBuilding($annotation);
+        $this->expectPdfFacadeBuilding($attribute);
 
         $exception = new ParseException();
 
@@ -270,15 +257,15 @@ class PdfListenerTest extends TestCase
     /**
      * @test
      */
-    public function useStylesheetFromAnnotation()
+    public function useStylesheetFromAttribute()
     {
         $stylesheetPath = 'some path';
 
-        $annotation = new Pdf(['stylesheet' => $stylesheetPath, 'enableCache' => false]);
+        $attribute = new Pdf(['stylesheet' => $stylesheetPath, 'enableCache' => false]);
         $this->requestAttributes->expects($this->once())
                                 ->method('get')
                                 ->with('_pdf')
-                                ->will($this->returnValue($annotation));
+                                ->will($this->returnValue($attribute));
 
         $stylesheetContent = 'stylesheet content';
 
@@ -289,7 +276,7 @@ class PdfListenerTest extends TestCase
 
         $this->pdfFacadeBuilder->expects($this->once())
                                ->method('setDocumentParserType')
-                               ->with($annotation->documentParserType)
+                               ->with($attribute->documentParserType)
                                ->will($this->returnValue($this->pdfFacadeBuilder));
         $this->pdfFacadeBuilder->expects($this->once())
                                ->method('build')
@@ -336,6 +323,18 @@ class PdfListenerTest extends TestCase
             ->getMock()
             ;
     	return new ControllerEvent($kernel, function() {return '';}, $request, \Symfony\Component\HttpKernel\HttpKernelInterface::MAIN_REQUEST);
+    }
+}
+
+class MockController
+{
+    #[Pdf()]
+    public function withPdf()
+    {
+    }
+
+    public function withoutPdf()
+    {
     }
 }
 

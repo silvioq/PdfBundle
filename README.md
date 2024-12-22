@@ -89,12 +89,13 @@ Example
 -------
     // In controller
     //...
-    use Ps\PdfBundle\Annotation\Pdf;
+    use Ps\PdfBundle\Attribute\Pdf;
     //...
     
     /**
-     * @Pdf()
+     * 
      */
+    #[Pdf(headers={"Content-Type"="application/pdf"})]
     public function helloAction($name)
     {
         $format = $this->get('request')->get('_format');
@@ -116,7 +117,7 @@ Example
     
 Bundle automatically detects pdf format (via _format) request and create pdf document from response.
 
-Pdf annotation has four optional properties:
+Pdf attribute has four optional properties:
 
 * headers - associative array of specyfic headers
 * stylesheet - pdf stylesheet template file in standard Symfony2 notation ("Bundle:Controller:file.format.engine")

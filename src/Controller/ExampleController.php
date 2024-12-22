@@ -8,7 +8,7 @@
 
 namespace Ps\PdfBundle\Controller;
 
-use Ps\PdfBundle\Annotation\Pdf;
+use Ps\PdfBundle\Attribute\Pdf;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -41,12 +41,8 @@ class ExampleController extends AbstractController
     /**
      * Possible custom headers and external stylesheet file.
      *
-     * @Pdf(
-     * 	headers={"Expires"="Sat, 1 Jan 2000 12:00:00 GMT"},
-     * 	stylesheet="PsPdfBundle:Example:pdfStylesheet.xml.twig",
-     *  enableCache=true
-     * )
      */
+    #[Pdf(headers: ['Expires' => 'Sat, 1 Jan 2000 12:00:00 GMT'], stylesheet: 'PsPdfBundle:Example:pdfStylesheet.xml.twig', enableCache: true)]
     public function usingAutomaticFormatGuessingAction($name) : Response
     {
         $format = $this->get('request')->get('_format');

@@ -60,7 +60,6 @@
     		<tag name="kernel.event_listener" event="kernel.controller" method="onKernelController" priority="1000" />
     		<tag name="kernel.event_listener" event="kernel.response" method="onKernelResponse" priority="1000" />
     		<argument id="ps_pdf.facade_builder" type="service" />
-    		<argument id="annotation_reader" type="service" />
     		<argument id="ps_pdf.reflection_factory" type="service" />
             <argument id="twig" type="service" />
     		<argument id="ps_pdf.cache" type="service" />

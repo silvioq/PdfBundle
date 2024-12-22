@@ -1,22 +1,18 @@
 <?php
 
-namespace Ps\PdfBundle\Tests\Annotation;
+namespace Ps\PdfBundle\Tests\Attribute;
 
-use Doctrine\Common\Annotations\AnnotationReader;
 use PHPUnit\Framework\TestCase;
-use Ps\PdfBundle\Annotation\Pdf;
+use Ps\PdfBundle\Attribute\Pdf;
 
 class PdfTest extends TestCase
 {
-    /**
-     * @Pdf()
-     */
-    public function testPdfAnnotationIsCorrectlyCreatedByReader()
-    {
-        $reader = new AnnotationReader();
 
-        $method = new \ReflectionMethod($this, 'testPdfAnnotationIsCorrectlyCreatedByReader');
-        $pdf = $reader->getMethodAnnotation($method, Pdf::class);
+    #[Pdf]
+    public function testPdfAttributeIsCorrectlyCreatedByReader()
+    {
+        $method = new \ReflectionMethod($this, 'testPdfAttributeIsCorrectlyCreatedByReader');
+        $pdf = $method->getAttributes(Pdf::class);
 
         $this->assertNotNull($pdf);
     }

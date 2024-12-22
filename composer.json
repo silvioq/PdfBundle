@@ -23,7 +23,6 @@
     },
     "require": {
         "php": "^8.1",
-        "doctrine/annotations": "^1.0",
         "psliwa/php-pdf": "^1.1.5|^2",
         "symfony/config": "^6.0",
         "symfony/dependency-injection": "^6.0",

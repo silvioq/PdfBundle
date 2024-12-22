@@ -1,22 +1,19 @@
 <?php
 
-/*
- * Copyright 2011 Piotr Śliwa <peter.pl7@gmail.com>
- *
+/**
  * License information is in LICENSE file
  */
 
-namespace Ps\PdfBundle\Annotation;
+namespace Ps\PdfBundle\Attribute;
 
-use Doctrine\Common\Annotations\Annotation;
+use Attribute;
 
 /**
- * Pdf annotation.
+ * Pdf attribute.
  *
- * @Annotation
- *
- * @author Piotr Śliwa <peter.pl7@gmail.com>
+ * @author Silvioq
  */
+#[Attribute]
 class Pdf
 {
     /** @var ?string */
@@ -34,7 +31,7 @@ class Pdf
     /**
      * @param array<string, mixed> $values
      */
-    public function __construct(array $values)
+    public function __construct(array $values = [])
     {
         $currentValues = get_object_vars($this);
 
@@ -42,7 +39,7 @@ class Pdf
             if (array_key_exists($key, $currentValues)) {
                 $this->$key = $value;
             } else {
-                throw new \InvalidArgumentException(sprintf('Argument "%s" for @Pdf() annotation is unsupported.', $key));
+                throw new \InvalidArgumentException(sprintf('Argument "%s" for #[Pdf] attribute is unsupported.', $key));
             }
         }
     }
