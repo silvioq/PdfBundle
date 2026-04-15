@@ -23,7 +23,7 @@ class Configuration implements ConfigurationInterface
         $treeBuilder = new TreeBuilder('ps_pdf');
         $rootNode = $treeBuilder->getRootNode();
 
-        $rootNode->children() /** @phpstan-ignore-line */
+        $rootNode->children()
                     ->arrayNode('cache')
                       ->children()
                         ->variableNode('options')

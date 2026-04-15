@@ -24,7 +24,7 @@ class BundleBasedStringFilter implements StringFilter
     /** @var KernelInterface|null */
     private $kernel;
 
-    public function __construct(KernelInterface $kernel = null)
+    public function __construct(KernelInterface|null $kernel = null)
     {
         $this->kernel = $kernel;
     }

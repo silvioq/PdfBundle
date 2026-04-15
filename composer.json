@@ -24,17 +24,17 @@
     "require": {
         "php": "^8.1",
         "psliwa/php-pdf": "^1.1.5|^2",
-        "symfony/config": "^6.0",
-        "symfony/dependency-injection": "^6.0",
-        "symfony/event-dispatcher": "^6.0",
-        "symfony/http-foundation": "^6.0",
-        "symfony/http-kernel": "^6.0",
+        "symfony/config": "^6|^7",
+        "symfony/dependency-injection": "^6|^7",
+        "symfony/event-dispatcher": "^6|^7",
+        "symfony/http-foundation": "^6|^7",
+        "symfony/http-kernel": "^6|^7",
         "twig/twig": "^3"
     },
     "require-dev": {
-        "phpstan/phpstan": "^1.8",
+        "phpstan/phpstan": "^2",
         "phpunit/phpunit": "^9.5",
-        "symfony/phpunit-bridge": "^6"
+        "symfony/phpunit-bridge": "^6|^7"
     },
     "autoload": {
         "psr-4": { "Ps\\PdfBundle\\": "src" }
